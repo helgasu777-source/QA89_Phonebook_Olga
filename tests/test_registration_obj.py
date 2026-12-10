@@ -9,7 +9,7 @@ def test_registration_success(driver):
     random_suffix = uuid.uuid4().hex[:8]
 
     user = User(
-        f"maria_test_{random_suffix}@gm.com",
+        f"marfa_test_{random_suffix}@gm.com",
         "Password1234$"
     )
     registration_page.open_registration_form()
@@ -51,8 +51,8 @@ def test_registration_with_already_existed_user(driver):
     registration_page = RegistrationPage(driver)
 
     user = User(
-        "manuel@gmail.com",
-        "Manuel12345$"
+        "student1@gmail.com",
+        "Q1w2e3r4t5*"
     )
     registration_page.open_registration_form()
     registration_page.fill_email(user.username)
