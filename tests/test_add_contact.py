@@ -32,10 +32,10 @@ def test_add_contact_success_req_fields(authenticated_driver):
     random_suffix = random.randint(1, 1000000)
 
     contact = Contact(
-        "Anna",
-        "Ansolis",
+        "Anna2",
+        "Ansolis2",
         f"05012{random_suffix}",
-        f"test_anna_{random_suffix}@gmail.com",
+        f"test_anna1_{random_suffix}@gmail.com",
         "TelAviv",
         ""
     )

@@ -62,5 +62,3 @@ class ContactPage(BasePage):
         self.open_contact_form()
         self.fill_contact_form(contact)
         self.submit_contact()
-
-
