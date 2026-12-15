@@ -15,6 +15,7 @@ class ContactPage(BasePage):
     DESCRIPTION_INPUT = (By.CSS_SELECTOR,"input[placeholder='description']")
     SAVE_BTN = (By.XPATH,"//button[b[text()='Save']]")
 
+
     def open_contact_form(self):
         self.click(self.ADD_NAV_LINK)
 

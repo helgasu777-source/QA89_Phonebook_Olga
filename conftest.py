@@ -13,7 +13,7 @@ from utils.logger_config import configure_logger
 configure_logger()
 logger = logging.getLogger(__name__)
 
-@pytest.fixture
+@pytest.fixture(scope="function")
 def driver():
     logger.info(f"Start driver")
     driver = webdriver.Chrome()
@@ -24,7 +24,7 @@ def driver():
     logger.info(f"End driver")
     driver.quit()
 
-@pytest.fixture
+@pytest.fixture(scope="function")
 def authenticated_driver(driver):
 
     login_page = LoginPage(driver)
