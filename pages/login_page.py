@@ -1,8 +1,11 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
+import logging
 
 from pages.base_page import BasePage
+
+logger = logging.getLogger(__name__)
 
 class LoginPage(BasePage):
     LOGIN_NAV_LINK = (By.CSS_SELECTOR,"[href='/login']")
@@ -13,6 +16,7 @@ class LoginPage(BasePage):
 
     def open_login_form(self):
         #self.driver.find_element(*self.LOGIN_NAV_LINK).click()
+        logger.info(f"Opening login form")
         self.click(self.LOGIN_NAV_LINK)
 
     def fill_email(self,email):
@@ -45,8 +49,3 @@ class LoginPage(BasePage):
             return True
         except TimeoutError:
             return False
-
-
-
-
-
