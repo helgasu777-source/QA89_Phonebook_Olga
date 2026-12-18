@@ -1,5 +1,6 @@
-import datetime
+from datetime import datetime
 import re
+from pathlib import Path
 
 import pytest
 from selenium import webdriver
@@ -18,6 +19,7 @@ from utils.selenium_listener import SeleniumEventListener
 
 configure_logger()
 logger = logging.getLogger(__name__)
+SCREENSHOTS_DIR = Path(__file__).parent / "screenshots"
 
 @pytest.fixture(scope="function")
 def driver():
@@ -39,7 +41,7 @@ def pytest_runtest_makereport(item, call):
     setattr(item,"rep_"+ report.when, report)
 
 @pytest.fixture(autouse=True)
-def save_screenshot_on_failure(request, driver, SCREENSHOTS_DIR=None):
+def save_screenshot_on_failure(request,driver):
     yield
 
     setup_report =  getattr(request.node,"rep_setUp",None)
